@@ -305,7 +305,9 @@ def replay(h,predict,durations,policy,rng):
                 need=90*slots
                 injury_minutes=int((~fit[preferred]).sum())*90
                 # Hand out minutes down the depth chart until the position is covered.
-                for player in group[fit[group]&~rest[group]]:
+                # Rested players are only a last resort: a rest rule can't leave a slot empty.
+                order=np.concatenate([group[fit[group]&~rest[group]],group[fit[group]&rest[group]]])
+                for player in order:
                     amount=min(need,h["cap"][player])
                     m[t,player]+=amount
                     need-=amount
@@ -417,7 +419,7 @@ def replay_directml(h,coef,intercept,durations,policy,seed,reps,batch_size):
 
             if h["matches"][t]:
                 if policy=="fixed":
-                    rest=gap>=270
+                    rest=minutes14>=270  # same rule as the CPU version
                 elif policy=="adaptive":
                     rest=(minutes28>0)&(minutes7>1.5*minutes28/4)
                 else:
@@ -439,34 +441,37 @@ def replay_directml(h,coef,intercept,durations,policy,seed,reps,batch_size):
                     need=torch.full(
                         (count,),90*slots,dtype=torch.float32,device=device
                     )
-                    eligible=fit&~rest
                     # The CPU version hands out minutes player by player. Here a running
                     # total (cumsum) down the depth chart gives the same answer for all
                     # replications at once: each player gets whatever is still needed,
-                    # up to their cap.
-                    capacities=torch.where(
-                        eligible&mask.unsqueeze(0),cap.unsqueeze(0),
-                        torch.zeros_like(row)
-                    )
-                    cumulative=torch.cumsum(capacities,dim=1)
-                    allocation=torch.minimum(
-                        capacities,
-                        (need.unsqueeze(1)-(cumulative-capacities)).clamp_min(0)
-                    )
-                    added=added+allocation
-                    unfilled=unfilled+(need-allocation.sum(dim=1)).clamp_min(0)
-                    # Same running-total trick for "minutes covered by backups".
-                    displaced=torch.where(
-                        (mask&~preferred_mask).unsqueeze(0),allocation,
-                        torch.zeros_like(allocation)
-                    )
-                    displaced_cumulative=torch.cumsum(displaced,dim=1)
-                    attributed=torch.minimum(
-                        displaced,
-                        (injury_minutes.unsqueeze(1)
-                         -(displaced_cumulative-displaced)).clamp_min(0)
-                    )
-                    shifted=shifted+attributed.sum(dim=1)
+                    # up to their cap. Two passes: non-rested players first, then
+                    # rested players only if the position still isn't covered.
+                    for eligible in (fit&~rest,fit&rest):
+                        capacities=torch.where(
+                            eligible&mask.unsqueeze(0),cap.unsqueeze(0),
+                            torch.zeros_like(row)
+                        )
+                        cumulative=torch.cumsum(capacities,dim=1)
+                        allocation=torch.minimum(
+                            capacities,
+                            (need.unsqueeze(1)-(cumulative-capacities)).clamp_min(0)
+                        )
+                        added=added+allocation
+                        need=(need-allocation.sum(dim=1)).clamp_min(0)
+                        # Same running-total trick for "minutes covered by backups".
+                        displaced=torch.where(
+                            (mask&~preferred_mask).unsqueeze(0),allocation,
+                            torch.zeros_like(allocation)
+                        )
+                        displaced_cumulative=torch.cumsum(displaced,dim=1)
+                        attributed=torch.minimum(
+                            displaced,
+                            (injury_minutes.unsqueeze(1)
+                             -(displaced_cumulative-displaced)).clamp_min(0)
+                        )
+                        shifted=shifted+attributed.sum(dim=1)
+                        injury_minutes=(injury_minutes-attributed.sum(dim=1)).clamp_min(0)
+                    unfilled=unfilled+need
                 missing=missing+unavailable.to(torch.float32)
                 row=row+added
 
