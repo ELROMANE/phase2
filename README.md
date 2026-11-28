@@ -77,5 +77,15 @@ operation is its own DirectML dispatch, which carries a fixed overhead:
 Other costs every day: random numbers are made on the CPU and copied to the GPU, the 28-day window is
 re-stacked from 28 tensors, and the preferred-XI mask is rebuilt on the CPU and uploaded.
 
+Measured (both runs did 1,024 replications):
+
+| `--batch-size` | batches | wall time |
+|---|---|---|
+| 512 | 2 | 219 s |
+| 1024 | 1 | 109 s |
+
+Doubling the batch size halved the time for the same amount of work, so the run is limited by
+launch overhead (about 105 s per batch across all clubs and policies), not by compute.
+
 **Easiest fix, no code change:** run all 10,000 replications in one batch with `--batch-size 10000`.
 That makes 20 times fewer launches, and memory use stays small.
