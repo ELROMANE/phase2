@@ -1,0 +1,8 @@
+# Python / virtual environments
+__pycache__/
+*.pyc
+.venv*/
+
+# Downloaded tables and lineups (phase2.py re-downloads them on first run)
+phase2_cache/
+*.part
