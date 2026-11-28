@@ -1,37 +1,37 @@
 club,policy,metric,mean,p025,p975
-Atlético de Madrid,no_rest,onsets,11.321,6.0,18.0
-Atlético de Madrid,no_rest,days_unavailable,440.655,165.9,832.3499999999997
-Atlético de Madrid,no_rest,minutes_redistributed,3184.32,630.0,6842.249999999998
-Atlético de Madrid,no_rest,preferred_XI_unavailable_share,0.6364737,0.21052631735801697,0.9736841917037964
-Atlético de Madrid,no_rest,average_available,20.993847,19.537732744216918,22.015241432189942
-Atlético de Madrid,no_rest,unfilled_minutes,251.07,0.0,1712.249999999998
-Atlético de Madrid,fixed,onsets,11.705,6.0,18.0
-Atlético de Madrid,fixed,days_unavailable,455.87,165.925,837.05
-Atlético de Madrid,fixed,minutes_redistributed,3167.895,720.0,6840.0
-Atlético de Madrid,fixed,preferred_XI_unavailable_share,0.63268423,0.21052631735801697,0.9736841917037964
-Atlético de Madrid,fixed,average_available,20.937286,19.520260858535767,22.01514849662781
-Atlético de Madrid,fixed,unfilled_minutes,238.065,0.0,1800.0
-Atlético de Madrid,adaptive,onsets,11.733,6.0,18.0
-Atlético de Madrid,adaptive,days_unavailable,463.67,173.975,868.1749999999998
-Atlético de Madrid,adaptive,minutes_redistributed,3267.225,720.0,7472.249999999998
-Atlético de Madrid,adaptive,preferred_XI_unavailable_share,0.6374211,0.2368421107530594,0.9736841917037964
-Atlético de Madrid,adaptive,average_available,20.908289,19.404554224014284,21.985223245620727
-Atlético de Madrid,adaptive,unfilled_minutes,234.135,0.0,1712.249999999998
-FC Barcelona,no_rest,onsets,13.196,7.0,20.0
-FC Barcelona,no_rest,days_unavailable,537.466,182.875,950.0999999999999
-FC Barcelona,no_rest,minutes_redistributed,3743.598,810.0,8100.0
-FC Barcelona,no_rest,preferred_XI_unavailable_share,0.6684737,0.2368421107530594,0.9736841917037964
-FC Barcelona,no_rest,average_available,23.001986,21.46802921295166,24.32016682624817
-FC Barcelona,no_rest,unfilled_minutes,57.822,0.0,571.4999999999986
-FC Barcelona,fixed,onsets,13.296,7.0,20.0
-FC Barcelona,fixed,days_unavailable,537.126,193.0,974.1749999999998
-FC Barcelona,fixed,minutes_redistributed,3569.79,717.7500000000001,7920.0
-FC Barcelona,fixed,preferred_XI_unavailable_share,0.64992106,0.18421052396297455,0.9736841917037964
-FC Barcelona,fixed,average_available,23.003248,21.378532218933106,24.282527923583984
-FC Barcelona,fixed,unfilled_minutes,59.01,0.0,618.1499999999999
-FC Barcelona,adaptive,onsets,13.538,7.0,20.0
-FC Barcelona,adaptive,days_unavailable,533.88,203.975,967.5249999999995
-FC Barcelona,adaptive,minutes_redistributed,3597.942,897.7500000000001,7710.749999999999
-FC Barcelona,adaptive,preferred_XI_unavailable_share,0.65371054,0.2368421107530594,0.9736841917037964
-FC Barcelona,adaptive,average_available,23.015316,21.403253078460693,24.24172921180725
-FC Barcelona,adaptive,unfilled_minutes,59.748,0.0,632.249999999998
+Atlético de Madrid,no_rest,onsets,11.5256,6.0,18.0
+Atlético de Madrid,no_rest,days_unavailable,451.3514,161.97500000000002,850.0
+Atlético de Madrid,no_rest,minutes_redistributed,3256.2437,630.0,7200.0
+Atlético de Madrid,no_rest,preferred_XI_unavailable_share,0.6401789,0.21052631735801697,0.9736841917037964
+Atlético de Madrid,no_rest,average_available,20.954084,19.472118377685547,22.029832315444946
+Atlético de Madrid,no_rest,unfilled_minutes,245.5215,0.0,1710.0
+Atlético de Madrid,fixed,onsets,11.5928,6.0,18.0
+Atlético de Madrid,fixed,days_unavailable,452.5986,157.0,846.0
+Atlético de Madrid,fixed,minutes_redistributed,3177.4546,630.0,7095.3749999999945
+Atlético de Madrid,fixed,preferred_XI_unavailable_share,0.63101315,0.18421052396297455,0.9736841917037964
+Atlético de Madrid,fixed,average_available,20.949448,19.486988067626953,22.04832649230957
+Atlético de Madrid,fixed,unfilled_minutes,241.8075,0.0,1800.0
+Atlético de Madrid,adaptive,onsets,11.5578,6.0,18.0
+Atlético de Madrid,adaptive,days_unavailable,450.4179,158.0,847.0
+Atlético de Madrid,adaptive,minutes_redistributed,3180.6555,630.0,6930.0
+Atlético de Madrid,adaptive,preferred_XI_unavailable_share,0.6306105,0.18421052396297455,0.9736841917037964
+Atlético de Madrid,adaptive,average_available,20.957554,19.4832706451416,22.04460906982422
+Atlético de Madrid,adaptive,unfilled_minutes,233.2875,0.0,1710.0
+FC Barcelona,no_rest,onsets,13.284,7.0,20.0
+FC Barcelona,no_rest,days_unavailable,533.5848,201.0,982.0249999999996
+FC Barcelona,no_rest,minutes_redistributed,3705.3616,900.0,7830.0
+FC Barcelona,no_rest,preferred_XI_unavailable_share,0.66669214,0.2368421107530594,0.9736841917037964
+FC Barcelona,no_rest,average_available,23.016413,21.34934859275818,24.252788543701172
+FC Barcelona,no_rest,unfilled_minutes,58.3486,0.0,630.0
+FC Barcelona,fixed,onsets,13.4382,7.0,20.0
+FC Barcelona,fixed,days_unavailable,538.6633,210.0,973.0
+FC Barcelona,fixed,minutes_redistributed,3559.96,810.0,7650.0
+FC Barcelona,fixed,preferred_XI_unavailable_share,0.65365,0.21052631735801697,0.9736841917037964
+FC Barcelona,fixed,average_available,22.997532,21.38290023803711,24.219329833984375
+FC Barcelona,fixed,unfilled_minutes,63.2152,0.0,630.0
+FC Barcelona,adaptive,onsets,13.4339,7.0,21.0
+FC Barcelona,adaptive,days_unavailable,538.2131,204.97500000000002,980.0249999999996
+FC Barcelona,adaptive,minutes_redistributed,3630.212,810.0,7830.0
+FC Barcelona,adaptive,preferred_XI_unavailable_share,0.65598416,0.21052631735801697,0.9736841917037964
+FC Barcelona,adaptive,average_available,22.999207,21.356783437728883,24.2380117893219
+FC Barcelona,adaptive,unfilled_minutes,59.725,0.0,630.0
