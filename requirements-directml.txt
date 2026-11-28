@@ -1,0 +1,4 @@
+numpy<2
+pandas
+scikit-learn
+torch-directml==0.2.5.dev240914
